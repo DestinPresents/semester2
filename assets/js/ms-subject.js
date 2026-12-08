@@ -11,8 +11,19 @@ if(!user)throw new Error("Login required");
 if(!subjectId){$("unit-list").textContent="Subject ID नहीं मिला।";}else{await load();}
 async function load(){
  $("unit-list").textContent=t("Lessons load ho rahe hain…","Loading lessons…");
+ if(!navigator.onLine){
+  try{
+   const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
+   if(saved?.subject){subject=saved.subject;units=saved.units||[];lessons=saved.lessons||[];questions=saved.questions||[];materials=saved.materials||[];render();return;}
+  }catch(e){}
+  $("unit-list").innerHTML=`<div class="empty-state">${t("Offline content abhi save nahi hai. Is subject ko pehle internet ke saath kholen.","This subject has not been saved for offline use yet. Open it once while online.")}</div>`;
+  return;
+ }
  const sr=await supabase.from("subjects").select("*").eq("id",subjectId).maybeSingle();
- if(sr.error||!sr.data){$("unit-list").innerHTML=`<div class="empty-state error-text">${esc(sr.error?.message||"Subject not found")}</div>`;return;} subject=sr.data;
+ if(sr.error||!sr.data){
+  try{const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");if(saved?.subject){subject=saved.subject;units=saved.units||[];lessons=saved.lessons||[];questions=saved.questions||[];materials=saved.materials||[];render();return;}}catch(e){}
+  $("unit-list").innerHTML=`<div class="empty-state error-text">${esc(sr.error?.message||"Subject not found")}</div>`;return;
+ } subject=sr.data;
  const [ur,qr,mr,pr]=await Promise.all([
   supabase.from("units").select("*").eq("subject_id",subjectId).order("sort_order"),
   supabase.from("questions").select("id,unit_id,question,answer,importance,sort_order").eq("subject_id",subjectId).order("sort_order"),

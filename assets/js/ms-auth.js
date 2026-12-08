@@ -1,4 +1,4 @@
-import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2?bundle";
 import {MS_SUPABASE_URL,MS_SUPABASE_PUBLISHABLE_KEY,MS_SITE_URL} from "./ms-config.js";
 export const supabase=createClient(MS_SUPABASE_URL,MS_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 export async function requireUser(){const {data,error}=await supabase.auth.getSession();if(error||!data.session){location.href="ms-login.html";return null;}return data.session.user;}
