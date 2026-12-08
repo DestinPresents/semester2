@@ -1,0 +1,20 @@
+{
+  "id": "/semester2/",
+  "name": "Mission Semester - BTEUP Second Semester",
+  "short_name": "Mission Sem",
+  "description": "BTEUP Polytechnic Second Semester study platform",
+  "start_url": "/semester2/index.html",
+  "scope": "/semester2/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "assets/icons/ms-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
